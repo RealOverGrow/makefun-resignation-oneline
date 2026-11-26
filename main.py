@@ -12,6 +12,8 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(JOKE + "\n")
+    # Verify the entry was written exactly as intended.
+    assert open("/output/entry.txt", encoding="utf-8").read() == JOKE + "\n"
 
 if __name__ == "__main__":
     main()
